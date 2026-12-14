@@ -1,0 +1,552 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Muskaan ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: #f8eee8;
+  color: #392725;
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  color: #c56c78;
+  opacity: .35;
+  pointer-events: none;
+  animation: floatUp 9s linear infinite;
+  z-index: 0;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(35deg);
+    opacity: 0;
+  }
+}
+
+.container {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.card {
+  width: 100%;
+  max-width: 550px;
+  min-height: 590px;
+  background: #fffaf6;
+  border: 1px solid #e8cfc7;
+  border-radius: 25px;
+  padding: 55px 35px 30px;
+  box-shadow: 0 15px 50px rgba(100,40,40,.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.slide {
+  display: none;
+  width: 100%;
+  flex: 1;
+  animation: appear .5s ease;
+}
+
+.slide.active {
+  display: block;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.eyebrow {
+  color: #a44e5d;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  color: #392725;
+}
+
+h1 {
+  font-size: clamp(36px, 8vw, 55px);
+  line-height: 1.2;
+  margin-bottom: 22px;
+}
+
+h2 {
+  font-size: clamp(29px, 6vw, 39px);
+  line-height: 1.3;
+  margin-bottom: 23px;
+}
+
+p {
+  font-size: 15px;
+  line-height: 1.9;
+  color: #594441;
+  margin: 0 auto 16px;
+  max-width: 420px;
+}
+
+.script {
+  font-family: 'Caveat', cursive;
+  color: #a44e5d;
+  font-size: 27px;
+  margin-top: 22px;
+}
+
+.symbol {
+  font-size: 38px;
+  color: #b94f63;
+  margin-bottom: 25px;
+}
+
+.highlight {
+  color: #a13e52;
+  font-style: italic;
+  font-weight: 600;
+}
+
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-top: 30px;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+button {
+  font-family: 'DM Sans', sans-serif;
+  border: none;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.nav-btn {
+  padding: 12px 20px;
+  border-radius: 30px;
+  background: #a94d60;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  min-width: 112px;
+}
+
+.nav-btn:hover {
+  background: #853748;
+  transform: translateY(-2px);
+}
+
+.nav-btn:disabled {
+  opacity: .35;
+  cursor: default;
+  transform: none;
+}
+
+.progress {
+  width: 100%;
+  height: 4px;
+  background: #ead4ce;
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 25px 25px 0 0;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #a94d60;
+  transition: width .4s;
+}
+
+.counter {
+  font-size: 11px;
+  color: #76514c;
+  font-weight: 600;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 25px;
+  flex-shrink: 0;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #dcbcb5;
+}
+
+.dot.active {
+  background: #a94d60;
+  transform: scale(1.4);
+}
+
+.final-heart {
+  font-size: 52px;
+  margin-bottom: 18px;
+  animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.15); }
+}
+
+@media(max-width: 480px) {
+  .container {
+    padding: 14px;
+  }
+
+  .card {
+    min-height: 590px;
+    padding: 48px 22px 25px;
+  }
+
+  p {
+    font-size: 14px;
+  }
+
+  .nav-btn {
+    padding: 11px 12px;
+    min-width: 100px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <main class="card">
+
+    <div class="progress">
+      <div class="progress-fill" id="progress"></div>
+    </div>
+
+    <!-- SLIDE 1 -->
+    <section class="slide active">
+      <div class="eyebrow">A little something for you</div>
+      <div class="symbol">♡</div>
+
+      <h1>For you,<br><span class="highlight">Muskaan.</span></h1>
+
+      <p>
+        There are things I should have said earlier,
+        things I should have understood sooner,
+        and things I wish I had handled differently.
+      </p>
+
+      <p>
+        This isn't just another message.
+        I want you to read this knowing that I mean it.
+      </p>
+
+      <div class="script">With sincerity, Huzaif</div>
+    </section>
+
+    <!-- SLIDE 2 -->
+    <section class="slide">
+      <div class="eyebrow">First, I need to acknowledge something</div>
+      <div class="symbol">♡</div>
+
+      <h2>I haven't always been the partner you deserved.</h2>
+
+      <p>
+        I've behaved immaturely at times.
+        I've been careless about things that deserved
+        seriousness and attention.
+      </p>
+
+      <p>
+        Sometimes I didn't handle situations with the
+        maturity, patience and responsibility that I should have.
+      </p>
+
+      <p>
+        And I know that saying I didn't mean to hurt you
+        doesn't erase how my behaviour affected you.
+      </p>
+    </section>
+
+    <!-- SLIDE 3 -->
+    <section class="slide">
+      <div class="eyebrow">No excuses this time</div>
+      <div class="symbol">✧</div>
+
+      <h2>I'm taking responsibility.</h2>
+
+      <p>
+        What makes this worse is that some of these issues
+        weren't new. They had persisted, and I should have
+        recognised the pattern instead of allowing it to continue.
+      </p>
+
+      <p>
+        I don't want to blame circumstances, misunderstandings
+        or anything else.
+      </p>
+
+      <p>
+        <span class="highlight">
+          I need to own my behaviour and the consequences of it.
+        </span>
+      </p>
+    </section>
+
+    <!-- SLIDE 4 -->
+    <section class="slide">
+      <div class="eyebrow">What I want you to know</div>
+      <div class="symbol">♡</div>
+
+      <h2>Your feelings matter.</h2>
+
+      <p>
+        I realise that repeated behaviour can become exhausting.
+        It can make someone question whether things will ever
+        genuinely change.
+      </p>
+
+      <p>
+        I don't want you to feel that your concerns are
+        being ignored or that you have to keep explaining
+        the same things to me.
+      </p>
+
+      <p>
+        You deserved to be heard, respected and taken seriously.
+      </p>
+    </section>
+
+    <!-- SLIDE 5 -->
+    <section class="slide">
+      <div class="eyebrow">Not just words</div>
+      <div class="symbol">✧</div>
+
+      <h2>I want to do better.</h2>
+
+      <p>
+        I want to become more responsible, consistent,
+        emotionally mature and serious about the things
+        that matter to us.
+      </p>
+
+      <p>
+        I want to listen instead of becoming defensive.
+        Understand instead of dismissing.
+        Change instead of repeatedly apologising for
+        the same mistakes.
+      </p>
+
+      <p>
+        I know that trust is rebuilt through actions,
+        consistency and time.
+      </p>
+    </section>
+
+    <!-- SLIDE 6 -->
+    <section class="slide">
+      <div class="eyebrow">One thing I'm hoping for</div>
+      <div class="symbol">♡</div>
+
+      <h2>Can we try again?</h2>
+
+      <p>
+        I miss us. I miss the comfort of talking to you,
+        sharing little things and feeling close to each other.
+      </p>
+
+      <p>
+        I don't expect us to pretend that nothing happened.
+        I don't expect everything to become normal overnight.
+      </p>
+
+      <p>
+        I just hope we can slowly rebuild what we have,
+        with more understanding, honesty and maturity.
+      </p>
+    </section>
+
+    <!-- SLIDE 7 -->
+    <section class="slide">
+      <div class="eyebrow">One last thing</div>
+      <div class="final-heart">❤️</div>
+
+      <h2>I'm genuinely sorry, Muskaan.</h2>
+
+      <p>
+        I'm sorry for the times I acted immaturely,
+        for not taking things seriously enough,
+        and for letting the same issues continue.
+      </p>
+
+      <p>
+        I love you, and I still believe there's something
+        worth working on between us.
+      </p>
+
+      <p>
+        I want another chance to show you that I can do better.
+        But I also respect that forgiveness and trust
+        cannot be demanded.
+      </p>
+
+      <p class="highlight">
+        If we begin again, I want it to be different.
+        Not just for today, but consistently.
+      </p>
+
+      <div class="script">Always hoping for better, Huzaif ♡</div>
+    </section>
+
+    <!-- NAVIGATION -->
+    <div class="dots" id="dots"></div>
+
+    <div class="controls">
+      <button class="nav-btn" id="prev" onclick="changeSlide(-1)">
+        ← Previous
+      </button>
+
+      <span class="counter" id="counter">01 / 07</span>
+
+      <button class="nav-btn" id="next" onclick="changeSlide(1)">
+        Continue →
+      </button>
+    </div>
+
+  </main>
+</div>
+
+<script>
+let current = 0;
+
+const slides = document.querySelectorAll('.slide');
+const total = slides.length;
+
+const progress = document.getElementById('progress');
+const counter = document.getElementById('counter');
+const prev = document.getElementById('prev');
+const next = document.getElementById('next');
+const dots = document.getElementById('dots');
+
+// Create navigation dots
+for (let i = 0; i < total; i++) {
+  const dot = document.createElement('span');
+  dot.className = 'dot' + (i === 0 ? ' active' : '');
+  dots.appendChild(dot);
+}
+
+function showSlide() {
+  slides.forEach((slide, index) => {
+    slide.classList.toggle('active', index === current);
+  });
+
+  [...dots.children].forEach((dot, index) => {
+    dot.classList.toggle('active', index === current);
+  });
+
+  progress.style.width =
+    ((current + 1) / total * 100) + '%';
+
+  counter.textContent =
+    String(current + 1).padStart(2, '0') +
+    ' / ' +
+    String(total).padStart(2, '0');
+
+  prev.disabled = current === 0;
+
+  next.textContent =
+    current === total - 1
+      ? 'Read again ↺'
+      : 'Continue →';
+}
+
+function changeSlide(direction) {
+  if (current === total - 1 && direction === 1) {
+    current = 0;
+  } else {
+    current = Math.max(
+      0,
+      Math.min(total - 1, current + direction)
+    );
+  }
+
+  showSlide();
+}
+
+// Keyboard navigation
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'ArrowRight') changeSlide(1);
+  if (e.key === 'ArrowLeft') changeSlide(-1);
+});
+
+// Floating hearts
+function createHeart() {
+  const heart = document.createElement('div');
+
+  heart.className = 'heart';
+  heart.textContent = Math.random() > .5 ? '♡' : '♥';
+
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.fontSize =
+    (12 + Math.random() * 18) + 'px';
+
+  heart.style.animationDuration =
+    (7 + Math.random() * 6) + 's';
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 13000);
+}
+
+setInterval(createHeart, 1000);
+
+// Initialize
+showSlide();
+</script>
+
+</body>
+</html>
